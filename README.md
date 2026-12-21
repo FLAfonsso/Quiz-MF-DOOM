@@ -32,7 +32,7 @@ HTML, CSS e JavaScript puro (classes ES6), sem bibliotecas.
 ## Rodando localmente
 
 ```bash
-git clone https://github.com/SEU-USUARIO/quiz-mfdoom.git
+git clone https://github.com/FLAfonsso/quiz-mfdoom.git
 ```
 
 Abra o `index.html` no navegador. Não há dependências nem build.
