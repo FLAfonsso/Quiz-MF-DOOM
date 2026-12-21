@@ -3,7 +3,7 @@
 Quiz interativo sobre o rapper MF DOOM: 10 perguntas sobre vida, discografia
 e alter egos, com explicação a cada resposta.
 
-**[▶ Jogar agora](https://SEU-USUARIO.github.io/quiz-mfdoom/)**
+**[▶ Jogar agora](https://flafonsso.github.io/Quiz-MF-DOOM/)**
 
 ![Demonstração do quiz](docs/demo.gif)
 
