@@ -5,8 +5,6 @@ e alter egos, com explicação a cada resposta.
 
 **[▶ Jogar agora](https://flafonsso.github.io/Quiz-MF-DOOM/)**
 
-![Demonstração do quiz](docs/demo.gif)
-
 ## Funcionalidades
 
 - Perguntas e alternativas embaralhadas a cada partida
