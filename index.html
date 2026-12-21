@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="pt-br">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Quiz MF DOOM</title>
+    <meta
+      name="description"
+      content="Quiz sobre o rapper MF DOOM: 10 perguntas sobre vida, discografia e alter egos."
+    />
+    <meta name="theme-color" content="#121417" />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎭</text></svg>"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Bangers&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/styles.css" />
+    <script src="js/questions.js" defer></script>
+    <script src="js/scripts.js" defer></script>
+  </head>
+  <body>
+    <main id="quiz">
+      <!-- TELA 1: início -->
+      <section id="start-screen" class="screen">
+        <h1>Quiz <span>MF DOOM</span></h1>
+        <p>
+          Quanto você sabe sobre o vilão mais querido do rap? Responda e
+          descubra.
+        </p>
+        <p id="best-score"></p>
+        <button id="start-btn" class="btn" type="button">Começar</button>
+        <p class="hint">
+          Dica: use as teclas 1 a 4 para responder e Enter para avançar.
+        </p>
+      </section>
+
+      <!-- TELA 2: pergunta -->
+      <section id="question-screen" class="screen hidden">
+        <div
+          class="progress-bar"
+          id="progress-bar"
+          role="progressbar"
+          aria-label="Progresso do quiz"
+          aria-valuemin="1"
+          aria-valuemax="10"
+          aria-valuenow="1"
+        >
+          <div id="progress-fill"></div>
+        </div>
+
+        <h2 id="question-text" tabindex="-1"></h2>
+        <div id="options" class="options"></div>
+
+        <div id="feedback" class="feedback hidden">
+          <p id="feedback-text"></p>
+        </div>
+
+        <p id="sr-status" class="sr-only" aria-live="polite"></p>
+
+        <button id="next-btn" class="btn hidden" type="button">Próxima</button>
+      </section>
+
+      <!-- TELA 3: resultado -->
+      <section id="result-screen" class="screen hidden">
+        <h2 id="result-title" tabindex="-1">Resultado</h2>
+        <p id="final-score"></p>
+        <p id="final-message"></p>
+        <button id="restart-btn" class="btn" type="button">
+          Jogar de novo
+        </button>
+      </section>
+      <footer class="footer">
+        <p>
+          Projeto de fã, sem vínculo com o artista ou gravadoras. Feito por
+          <a href="https://github.com/FLAfonsso">Pedro Afonso</a>.
+        </p>
+      </footer>
+    </main>
+  </body>
+</html>

@@ -1,0 +1,288 @@
+:root {
+  --bg: #121417;
+  --panel: #1c2026;
+  --metal: #9aa3ab;
+  --green: #3f6b4a;
+  --yellow: #f2c230;
+  --text: #e8eaec;
+  --correct: #4caf6a;
+  --wrong: #d9534f;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: grid;
+  place-items: center;
+  padding: 1rem;
+  background: var(--bg);
+  color: var(--text);
+  font-family: system-ui, sans-serif;
+  line-height: 1.5;
+}
+
+#quiz {
+  width: 100%;
+  max-width: 640px;
+  padding: 2rem;
+  background: var(--panel);
+  border: 2px solid var(--metal);
+  border-top: 6px solid var(--green);
+  border-radius: 8px;
+}
+
+.hidden {
+  display: none !important;
+}
+
+.screen {
+  display: flex;
+  flex-direction: column;
+  gap: 1.2rem;
+  animation: fade-in 0.3s ease;
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+h1,
+h2 {
+  font-family: "Bangers", cursive;
+  letter-spacing: 1px;
+  font-weight: normal;
+}
+
+h1 {
+  font-size: 3rem;
+  text-align: center;
+}
+
+h1 span {
+  color: var(--yellow);
+}
+
+h2 {
+  font-size: 1.7rem;
+}
+
+#start-screen,
+#result-screen {
+  text-align: center;
+}
+
+.hint {
+  color: var(--metal);
+  font-size: 0.85rem;
+}
+
+/* Botões */
+.btn {
+  align-self: center;
+  padding: 0.8rem 2rem;
+  font-family: "Bangers", cursive;
+  font-size: 1.3rem;
+  letter-spacing: 1px;
+  background: var(--yellow);
+  color: #111;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: transform 0.15s;
+}
+
+.btn:hover {
+  transform: translateY(-2px);
+}
+
+/* Progresso */
+.progress-info {
+  display: flex;
+  justify-content: space-between;
+  color: var(--metal);
+  font-size: 0.9rem;
+}
+
+.progress-bar {
+  height: 10px;
+  background: #2a2f36;
+  border-radius: 5px;
+  overflow: hidden;
+}
+
+#progress-fill {
+  width: 0%;
+  height: 100%;
+  background: var(--green);
+  transition: width 0.3s;
+}
+
+/* Alternativas */
+.options {
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+}
+
+.option {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  min-height: 48px;
+  padding: 0.9rem 1rem;
+  text-align: left;
+  font-size: 1rem;
+  color: var(--text);
+  background: #242a31;
+  border: 2px solid transparent;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: border-color 0.15s;
+}
+
+.option:hover:not(:disabled) {
+  border-color: var(--metal);
+}
+
+.option:disabled {
+  cursor: default;
+}
+
+.option-key {
+  flex-shrink: 0;
+  width: 1.7rem;
+  height: 1.7rem;
+  display: grid;
+  place-items: center;
+  font-size: 0.85rem;
+  font-weight: bold;
+  color: var(--bg);
+  background: var(--metal);
+  border-radius: 4px;
+}
+
+.option.correct {
+  border-color: var(--correct);
+  background: rgba(76, 175, 106, 0.15);
+}
+
+.option.wrong {
+  border-color: var(--wrong);
+  background: rgba(217, 83, 79, 0.15);
+}
+
+/* Ícones para não depender só da cor */
+.option.correct::after {
+  content: "✓";
+  content: "✓" / "";
+  margin-left: auto;
+  color: var(--correct);
+  font-weight: bold;
+}
+
+.option.wrong::after {
+  content: "✗";
+  content: "✗" / "";
+  margin-left: auto;
+  color: var(--wrong);
+  font-weight: bold;
+}
+
+/* Feedback */
+.feedback {
+  padding: 1rem;
+  background: #242a31;
+  border-left: 4px solid var(--yellow);
+  border-radius: 4px;
+}
+
+/* Acessibilidade */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+:focus-visible {
+  outline: 3px solid var(--yellow);
+  outline-offset: 3px;
+}
+
+.btn:focus-visible,
+.option:focus-visible {
+  outline-offset: 4px;
+}
+
+/* foco programático nos títulos: sem contorno */
+[tabindex="-1"]:focus {
+  outline: none;
+}
+
+/* Rodapé */
+.footer {
+  margin-top: 1.5rem;
+  padding-top: 1rem;
+  border-top: 1px dashed #3a414a;
+  text-align: center;
+  font-size: 0.8rem;
+  color: var(--metal);
+}
+
+.footer a {
+  color: var(--yellow);
+}
+
+/* Celular */
+@media (max-width: 600px) {
+  body {
+    align-items: start;
+    padding: 0.5rem;
+  }
+
+  #quiz {
+    padding: 1.2rem;
+  }
+
+  h1 {
+    font-size: 2.4rem;
+  }
+
+  h2 {
+    font-size: 1.4rem;
+  }
+
+  .btn {
+    width: 100%;
+  }
+}
+
+/* Telas de toque: atalhos de teclado não fazem sentido */
+@media (hover: none) {
+  .hint,
+  .option-key {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+    animation: none !important;
+  }
+}
